@@ -1,20 +1,28 @@
 package com.likhith.crudApp.entity;
 
+import java.util.UUID;
+
+import org.hibernate.annotations.GenericGenerator;
+
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 
 @Entity(name="Students")
 public class StudentEntity {
 	
+	@SuppressWarnings("deprecation")
 	@Id
-	private int id;
+	@GeneratedValue(generator = "UUID")
+	@GenericGenerator(name = "UUID",strategy = "org.hibernate.id.UUIDGenerator")
+	private UUID id;
 	private String name;
 	private int age;
 	private String dept;
-	public int getId() {
+	public UUID getId() {
 		return id;
 	}
-	public void setId(int id) {
+	public void setId(UUID id) {
 		this.id = id;
 	}
 	public String getName() {
@@ -35,7 +43,7 @@ public class StudentEntity {
 	public void setDept(String dept) {
 		this.dept = dept;
 	}
-	public StudentEntity(int id, String name, int age, String dept) {
+	public StudentEntity(UUID id, String name, int age, String dept) {
 		super();
 		this.id = id;
 		this.name = name;
